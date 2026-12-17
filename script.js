@@ -1,5 +1,5 @@
 
-const spreadsheetId = '1wbJSoqMV6hJCYX0ttGPNm-LSLr95NQ11bKiucsdi6sU';
+const spreadsheetId = '';
 
 // Replace with your API Key
 

@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/bendegreef2/websiteBenEnMo-main#readme",
   "devDependencies": {
+    "netlify-cli": "^27.31.0",
     "vite": "^6.4.6"
   }
 }

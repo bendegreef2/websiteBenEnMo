@@ -62,7 +62,10 @@ nav .social-media {
 .titel {
     color: white;
     background: rgba(0, 0, 0, 0.6);
-    line-height: 58px;
+    line-height: 1.2;
+    padding: 12px 32px !important;
+    display: inline-block;
+    box-sizing: border-box;
 }
 
 .subtitel {

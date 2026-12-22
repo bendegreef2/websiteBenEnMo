@@ -6,7 +6,7 @@ export function renderNavigation() {
         <div class="container px-3 py-3">
 
             <a class="navbar-brand" href="index.html">
-                <img src="img/BenEnMoLogoNoBG.png" alt="" height="24">
+                <img src="/img/BenEnMoLogoNoBG.png" alt="" height="24">
             </a>
 
             <button class="navbar-toggler" type="button"

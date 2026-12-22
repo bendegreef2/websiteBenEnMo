@@ -510,6 +510,12 @@
     "Loading show dates..."
   ],
   [
+    "shows_error",
+    "Speeldata konden niet worden geladen.",
+    "Impossible de charger les dates.",
+    "Could not load show dates."
+  ],
+  [
     "shows_year",
     "Speeldata",
     "Dates de spectacles",
@@ -540,15 +546,9 @@
     "City"
   ],
   [
-    "shows_error",
-    "Speeldata konden niet worden geladen.",
-    "Impossible de charger les dates.",
-    "Could not load show dates."
-  ],
-  [
     "contact_title",
     "Vragen voor Ben & Mo?",
-    "Des questions pour Ben & Mo ?",
+    "Des questions pour Ben & Mo?",
     "Questions for Ben & Mo?"
   ],
   [

@@ -11,6 +11,7 @@ a,
 b,
 li,
 i,
+span,
 h5 {
     font-family: 'PT Sans';
 }
@@ -136,4 +137,23 @@ body {
 .youtubeVideo {
     aspect-ratio: 16 / 9;
     width: 100%;
+}
+/* Language dropdown button */
+.language-toggle {
+    background-color: whitesmoke !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 8px !important;
+    padding: 6px 12px !important;
+    color: #333333 !important;
+}
+
+/* Keep background white in every state */
+.language-toggle:hover,
+.language-toggle:focus,
+.language-toggle:active,
+.language-toggle.show {
+    background-color: whitesmoke !important;
+    color: #333333 !important;
+    border-color: #999999 !important;
+    box-shadow: none !important;
 }

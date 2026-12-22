@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ben & Mo Website</title>
+    <title data-i18n="bombardon_page_title">De Bombardon is Zoek!</title>
     <link rel="stylesheet" href="css/styles.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
@@ -18,74 +18,35 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-light fs-5">
-        <div class="container px-3 py-3">
-            <a class="navbar-brand" href="index.html"><img src="img/BenEnMoLogoNoBG.png" alt="" height="24"></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 py-3">
-                    <li class="nav-item p-1">
-                        <a class="nav-link " href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item dropdown p-1">
-                        <a class="nav-link dropdown-toggle active" href="#" aria-current="page" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Voorstellingen
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="BenEnMoSurLeChariot.html">Ben & Mo sur le Chariot</a>
-                            </li>
-                            <li><a class="dropdown-item" href="DeBombardonIsZoek.html">De Bombardon is Zoek!</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" href="voorScholen.html">Voor scholen</a>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" href="speeldata.html">Speeldata</a>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" href="contact.html">Contact</a>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" target="_blank" href="https://www.facebook.com/BenMoChariot"><i
-                                class="bi bi-facebook"></i></a>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" target="_blank" href="https://www.instagram.com/ben.en.mo/"><i
-                                class="bi bi-instagram"></i></a>
-                    </li>
-                </ul>
-            </div>
-
-        </div>
-    </nav>
+    <div id="navigation-container" style="visibility: hidden;"></div>
     <div class="container">
         <div class="container d-flex flex-column mt-5 text-center">
-            <h1 class="display-1 mb-3 groen">De Bombardon is Zoek!</h1>
-            <h2 class="display-4 fst-italic groen">4+</h2>
+            <h1 class="display-1 mb-3 groen" data-i18n="bombardon_heading">De Bombardon is Zoek!</h1>
+            <h2 class="display-4 fst-italic groen" data-i18n="bombardon_age">4+</h2>
             <div class="row justify-content-center mt-5 pb-5">
                 <div class="col-2 border-top border-2 border-dark" style="border-color: forestgreen !important;"></div>
             </div>
         </div>
         <div class="row  mt-lg-5">
             <div class="col-lg-6 fs-5 ">
-                <h2>Hebben jullie de bombardon gezien?</h2>
-                <p>In <i>De bombardon is zoek!</i> gaan de moedige Prinses Prot en haar klungelige compagnon Ridder Rudy
-                    in hun
-                    rijdende paleis op zoek naar het weggelopen instrument van de prinses.
-                <p>Onderweg ontdekken ze, samen
-                    met het publiek, een wereld vol fascinerende klanken, muziekinstrumenten en elkaar. Het is een
-                    voorstelling die doet zingen, lachen en bewegen.</p>
-                <p> Als een waaier wordt bij ieder nummer een deel van
-                    de kar én de wereld van Prinses Prot en Ridder Rudy letterlijk ontvouwd. Zo kunnen de kinderen
-                    steeds een nieuw element ontdekken en, wie weet, ook het weggelopen instrument.</p>
+                <h2 data-i18n="bombardon_question">
+    Hebben jullie de bombardon gezien?
+</h2>
 
-                </p>
+<p>
+    <span data-i18n="bombardon_intro_start">In </span><i data-i18n="bombardon_show_name">De bombardon is zoek!</i>
+    <span data-i18n="bombardon_intro_end">
+        gaan de moedige Prinses Prot en haar klungelige compagnon Ridder Rudy in hun rijdende paleis op zoek naar het weggelopen instrument van de prinses.
+    </span>
+</p>
+
+<p data-i18n="bombardon_intro_2">
+    Onderweg ontdekken ze, samen met het publiek, een wereld vol fascinerende klanken, muziekinstrumenten en elkaar. Het is een voorstelling die doet zingen, lachen en bewegen.
+</p>
+
+<p data-i18n="bombardon_intro_3">
+    Als een waaier wordt bij ieder nummer een deel van de kar én de wereld van Prinses Prot en Ridder Rudy letterlijk ontvouwd. Zo kunnen de kinderen steeds een nieuw element ontdekken en, wie weet, ook het weggelopen instrument.
+</p>
             </div>
             <div class="col-lg-6"><img src="img/debombardoniszoek/SAB fredje2.jpg" class="img-fluid"></div>
         </div>
@@ -101,19 +62,29 @@
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <div class="col-lg-6 fs-5">
-                    <h2 class="display-6 mt-5"><i>De Bombardon is zoek!</i> op jouw evenement of school?</h2>
-                    <div class="col-1 border-top border-2 border-light mt-5 d-none d-lg-block"></div>
-                    <p class="mt-5">De speelplaats, turnzaal of polyvalente ruimte. Wij vormen ze om tot een
-                        theaterzaal.</p>
-                    <ul>
-                        <li>Geen technische ondersteuning nodig</li>
-                        <li>Duur: 45 minuten</li>
-                        <li>Benodigde speelruimte: 4m x 4m</li>
-                        <li>Vlakke ondergrond</li>
-                        <li><a href="https://drive.google.com/file/d/183REjzketiVog5fhUtpNv_S7pKW3LQeY/view?usp=drive_link"
-                                target="_blank" class="linkzonderkleur">Technische
-                                specificaties</a></li>
-                    </ul>
+                    <h2 class="display-6 mt-5">
+    <i data-i18n="bombardon_show_name">De Bombardon is zoek!</i>
+    <span data-i18n="bombardon_event_title">op jouw evenement of school?</span>
+</h2>
+
+<p class="mt-5" data-i18n="bombardon_event_intro">
+    De speelplaats, turnzaal of polyvalente ruimte. Wij vormen ze om tot een theaterzaal.
+</p>
+
+<ul>
+    <li data-i18n="bombardon_technical_support">Geen technische ondersteuning nodig</li>
+    <li data-i18n="bombardon_duration">Duur: 45 minuten</li>
+    <li data-i18n="bombardon_space">Benodigde speelruimte: 4m x 4m</li>
+    <li data-i18n="bombardon_surface">Vlakke ondergrond</li>
+    <li>
+        <a href="https://drive.google.com/file/d/183REjzketiVog5fhUtpNv_S7pKW3LQeY/view?usp=drive_link"
+           target="_blank"
+           class="linkzonderkleur"
+           data-i18n="bombardon_technical_specs">
+            Technische specificaties
+        </a>
+    </li>
+</ul>
 
 
 
@@ -126,16 +97,22 @@
     <div class="container mb-5">
         <div class="row mt-5">
             <div class="col-lg-6 fs-5">
-                <h2 class="display-6" style="color: forestgreen !important;">Inspiratie</h2>
-                <div class="col-1 border-top border-2 border-dark mt-5 d-none d-lg-block"
-                    style="border-color: forestgreen !important;">
-                </div>
-                <p class="mt-5">
-                    Als voorbereiding van de voorstelling of ter inspiratie kan je <a href="voorScholen.html"
-                        class="linkzonderkleur">hier</a>
-                    onze lesmap bekijken en muziek
-                    downloaden
-                </p>
+               <h2 class="display-6" style="color: forestgreen !important;"
+    data-i18n="bombardon_inspiration">
+    Inspiratie
+</h2>
+
+<p class="mt-5">
+    <span data-i18n="bombardon_inspiration_start">
+        Als voorbereiding van de voorstelling of ter inspiratie kan je
+    </span>
+    <a href="voorScholen.html" class="linkzonderkleur" data-i18n="bombardon_lesson_link">
+        hier
+    </a>
+    <span data-i18n="bombardon_inspiration_end">
+        onze lesmap bekijken en muziek downloaden.
+    </span>
+</p>
             </div>
             <div class="col-lg-6"><img src="img/PF kar gaat open.jpg" class="img-fluid"></div>
         </div>
@@ -186,15 +163,20 @@
         </div>
     </div>
     <div class="container">
-        <p class="py-lg-5 fs-5">Deze voorstelling werd gecreeërd samen met de Brusselse schrijver <a
-                href="https://jensvydt.be/" target="_blank" class="linkzonderkleur">Jens
-                Vydt</a> die in zijn werk de fantasie omarmt en in het theater al eerder samenwerkte met Bruno Van Den
-            Broecke (Wortels) en Lander Severins (Grof Geschud, 4hoog).</p>
+        <p class="py-lg-5 fs-5">
+    <span data-i18n="bombardon_writer_start">
+        Deze voorstelling werd gecreëerd samen met de Brusselse schrijver
+    </span>
+    <a href="https://jensvydt.be/" target="_blank" class="linkzonderkleur">Jens Vydt</a>
+    <span data-i18n="bombardon_writer_end">
+        die in zijn werk de fantasie omarmt en in het theater al eerder samenwerkte met Bruno Van Den Broecke (Wortels) en Lander Severins (Grof Geschud, 4hoog).
+    </span>
+</p>
     </div>
     <div class="container-fluid footer">
         <div class="container">
             <footer class="py-4">
-                <p class="mb-0">&copy; 2023 Ben & Mo.&nbsp; All rights reserved.</p>
+                <p class="mb-0">&copy; 2026 Ben & Mo.&nbsp; <span data-i18n="footer_rights"></span></p>
             </footer>
         </div>
     </div>
@@ -203,6 +185,10 @@
         integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
         crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>
+<script type="module">
+    import { initNavigation } from './navigation.js';
+    initNavigation();
+</script>
 </body>
 
 </html>

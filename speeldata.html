@@ -19,68 +19,23 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-light fs-5">
-        <div class="container px-3 py-3">
-            <a class="navbar-brand" href="index.html"><img src="img/BenEnMoLogoNoBG.png" alt="" height="24"></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 py-3">
-                    <li class="nav-item p-1">
-                        <a class="nav-link" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item dropdown p-1">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Voorstellingen
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="BenEnMoSurLeChariot.html">Ben & Mo sur le Chariot</a>
-                            </li>
-                            <li><a class="dropdown-item" href="DeBombardonIsZoek.html">De Bombardon is Zoek!</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" href="voorScholen.html">Voor scholen</a>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link  active" href="speeldata.html" aria-current="page">Speeldata</a>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" href="contact.html">Contact</a>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" target="_blank" href="https://www.facebook.com/BenMoChariot"><i
-                                class="bi bi-facebook"></i></a>
-                    </li>
-                    <li class="nav-item p-1">
-                        <a class="nav-link" target="_blank" href="https://www.instagram.com/ben.en.mo/"><i
-                                class="bi bi-instagram"></i></a>
-                    </li>
-                </ul>
-            </div>
-
-        </div>
-    </nav>
+    <div id="navigation-container" style="visibility: hidden;"></div>
    <div class="container mt-5">
     <div class="row">
         <div class="col-12">
-            <h1 style="text-align:center;">Speeldata Ben & Mo</h1>
+            <h1 style="text-align:center;" data-i18n="showspage_title"></h1>
 
-            <div id="speeldata-container">
-                <p class="text-center">Speeldata worden geladen...</p>
-            </div>
+<div id="speeldata-container">
+    <p class="text-center" data-i18n="showspage_loading"></p>
+</div>
         </div>
     </div>
 </div>
 
-    <div class="container-fluid footer mt-5">
+    <div class="container-fluid footer">
         <div class="container">
             <footer class="py-4">
-                <p class="mb-0">&copy; 2023 Ben & Mo.&nbsp; All rights reserved.</p>
+                <p class="mb-0">&copy; 2026 Ben & Mo.&nbsp; <span data-i18n="footer_rights"></span></p>
             </footer>
         </div>
     </div>
@@ -89,6 +44,10 @@
         crossorigin="anonymous"></script>
     <script type="module" src="script.js"></script>
     <script type="module" src="/loadSpeeldata.js"></script>
+    <script type="module">
+    import { initNavigation } from './navigation.js';
+    initNavigation();
+</script>
 </body>
 
 </html>

@@ -1,27 +1,30 @@
-
 import {
     loadTranslations,
-    t
+    t,
+    getCurrentLanguage
 } from "./translations.js";
 
-async function setLanguage(language) {
+export function applyTranslations() {
+    document.documentElement.lang = getCurrentLanguage();
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        element.textContent = t(key);
+    });
+
+    const languageLabel = document.querySelector("[data-language-label]");
+
+    if (languageLabel) {
+        languageLabel.textContent = getCurrentLanguage().toUpperCase();
+    }
+}
+
+export async function setLanguage(language) {
     try {
         await loadTranslations(language);
+        applyTranslations();
+        document.dispatchEvent(new Event("languageChanged"));
 
-        // Stel de taal van de HTML-pagina in
-        document.documentElement.lang = language;
-const languageLabel = document.querySelector("[data-language-label]");
-
-if (languageLabel) {
-    languageLabel.textContent = language.toUpperCase();
-}
-        // Vervang alle teksten met een vertaalcode
-        document.querySelectorAll("[data-i18n]").forEach(element => {
-            const key = element.dataset.i18n;
-            element.textContent = t(key);
-        });
-
-        // Onthoud de gekozen taal
         localStorage.setItem("language", language);
 
         console.log("Taal ingesteld:", language);
@@ -31,7 +34,11 @@ if (languageLabel) {
     }
 }
 
-// Klikken op een taalkeuze
+export async function initLanguage() {
+    const savedLanguage = localStorage.getItem("language") || "nl";
+    await setLanguage(savedLanguage);
+}
+
 document.addEventListener("click", event => {
     const button = event.target.closest("[data-language]");
 
@@ -39,11 +46,3 @@ document.addEventListener("click", event => {
         setLanguage(button.dataset.language);
     }
 });
-
-// Start de website
-async function init() {
-    const savedLanguage = localStorage.getItem("language") || "nl";
-    await setLanguage(savedLanguage);
-}
-
-init();

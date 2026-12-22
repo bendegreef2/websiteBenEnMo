@@ -157,3 +157,22 @@ body {
     border-color: #999999 !important;
     box-shadow: none !important;
 }
+
+#navigation-container {
+    min-height: 88px;
+    background-color: var(--bs-light) !important;
+;
+}
+
+@media (min-width: 990px) {
+    #navigation-container {
+        min-height: 134px;
+    }
+}
+body {
+    visibility: hidden;
+}
+
+body.page-ready {
+    visibility: visible;
+}

@@ -1,18 +1,21 @@
-import { getAllSheetData } from "./googleSheets.js";
-
 let translations = {};
 let sheetRows = null;
 let currentLanguage = "nl";
 
 export async function loadTranslations(language = "nl") {
     try {
-        // Haal de spreadsheet slechts één keer op
+        // Laad het JSON-bestand slechts één keer
         if (!sheetRows) {
-            const allData = await getAllSheetData();
-            sheetRows = allData["Vertalingen"];
+            const response = await fetch("/translations.json");
+
+            if (!response.ok) {
+                throw new Error("Could not load translations.json");
+            }
+
+            sheetRows = await response.json();
 
             if (!sheetRows || sheetRows.length < 2) {
-                throw new Error("Vertalingen-tabblad niet gevonden of leeg.");
+                throw new Error("Translations file is empty or invalid.");
             }
         }
 
@@ -24,7 +27,7 @@ export async function loadTranslations(language = "nl") {
         const languageIndex = headers.indexOf(language);
 
         if (keyIndex === -1 || languageIndex === -1) {
-            throw new Error("Kolommen niet correct gevonden.");
+            throw new Error("Translation columns not found.");
         }
 
         translations = {};

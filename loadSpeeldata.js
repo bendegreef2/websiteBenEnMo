@@ -1,4 +1,6 @@
+
 import { getAllSheetData } from './googleSheets.js';
+import { t } from './translations.js';
 
 const container = document.getElementById('speeldata-container');
 
@@ -17,7 +19,7 @@ function createYearAccordion(year, rows, index) {
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#${collapseId}">
-                    Speeldata ${year}
+                    ${t('shows_year')} ${year}
                 </button>
             </h2>
 
@@ -29,10 +31,10 @@ function createYearAccordion(year, rows, index) {
                         <table class="table table-sm text-nowrap">
                             <thead>
                                 <tr>
-                                    <th>Datum</th>
-                                    <th>Voorstelling</th>
-                                    <th>Locatie</th>
-                                    <th>Plaats</th>
+                                    <th>${t('shows_date')}</th>
+                                    <th>${t('shows_performance')}</th>
+                                    <th>${t('shows_location')}</th>
+                                    <th>${t('shows_city')}</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
@@ -60,40 +62,52 @@ function createYearAccordion(year, rows, index) {
     return accordion;
 }
 
+let allData = {};
+
+function renderSpeeldata() {
+    const years = Object.keys(allData)
+        .filter(year => year !== 'Vertalingen')
+        .sort((a, b) => b - a);
+
+    container.innerHTML = '';
+
+    years.forEach((year, index) => {
+        const rows = allData[year].slice(1);
+
+        if (rows.length === 0) return;
+
+        rows.sort((a, b) => {
+            const [dayA, monthA, yearA] = a[0].split('/');
+            const [dayB, monthB, yearB] = b[0].split('/');
+
+            const dateA = new Date(yearA, monthA - 1, dayA);
+            const dateB = new Date(yearB, monthB - 1, dayB);
+
+            return dateB - dateA;
+        });
+
+        container.appendChild(
+            createYearAccordion(year, rows, index)
+        );
+    });
+}
+
 async function loadSpeeldata() {
     try {
-        const allData = await getAllSheetData();
-
-        const years = Object.keys(allData).sort((a, b) => b - a);
-
-        container.innerHTML = '';
-
-        years.forEach((year, index) => {
-            const rows = allData[year].slice(1);
-
-            if (rows.length === 0) return;
-
-            // Sort dates, newest first
-            rows.sort((a, b) => {
-                const [dayA, monthA, yearA] = a[0].split('/');
-                const [dayB, monthB, yearB] = b[0].split('/');
-
-                const dateA = new Date(yearA, monthA - 1, dayA);
-                const dateB = new Date(yearB, monthB - 1, dayB);
-
-                return dateB - dateA;
-            });
-
-            container.appendChild(
-                createYearAccordion(year, rows, index)
-            );
-        });
+        allData = await getAllSheetData();
+        renderSpeeldata();
 
     } catch (error) {
         console.error(error);
         container.innerHTML =
-            '<p class="text-danger text-center">Speeldata konden niet worden geladen.</p>';
+            `<p class="text-danger text-center">${t('shows_error')}</p>`;
     }
 }
 
 loadSpeeldata();
+
+document.addEventListener("languageChanged", () => {
+    if (Object.keys(allData).length > 0) {
+        renderSpeeldata();
+    }
+});
